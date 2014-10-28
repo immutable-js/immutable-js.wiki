@@ -1,6 +1,6 @@
 Immutable uses `comparator` functions for a few methods including `sort`, `max`, and `min`. Comparators are also used in JavaScript's `Array#sort` method.
 
-Comparators have the signature, `comparator<V>(valueA: V, valueB: V): number`
+Comparators have the signature, `<V>(valueA: V, valueB: V): number`
 
   * Returns `0` if the elements are equivalent.
   * Returns `1` (or any positive number) if `valueA` is greater than `valueB`.
