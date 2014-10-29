@@ -90,7 +90,7 @@ Lazy operations are still possible, and in cases where more than one collection 
 
 Lazy operations on `Iterables` are described by a `Seq`. In order to perform lazy operations on a collection, you must first convert it to a `Seq` with `.toSeq()`. This is a very inexpensive O(1) operation.
 
-```
+```js
 // Immutable v2
 myMap.filter(somePred).sort(someComp).toOrderedMap()
 // OrderedMap { ... }
@@ -98,8 +98,8 @@ myMap.filter(somePred).sort(someComp).toOrderedMap()
 
 In v3, this might produce the same result, however intermediate Immutable `Map`s are being produced after `filter(somePred)` and `sort(someComp)`. In fact, since the iteration order of a `Map` is undefined, `sort(someComp)` may not produce anything sorted, as the conversion back to Map could disrupt the sorted order.
 
-```
-// Immutable v2
+```js
+// Immutable v3
 myMap.toSeq().filter(somePred).sort(someComp).toOrderedMap()
 // OrderedMap { ... }
 ```
@@ -164,7 +164,7 @@ Cursors are no longer part of the core Immutable library, however the existing i
 
 Also, the API for constructing Cursors has changed:
 
-```
+```js
 // Immutable v2
 var myCursor = myMap.cursor(key, onChange);
 var fooCursor = myCursor.get('foo');
@@ -172,7 +172,7 @@ var fooCursor = myCursor.get('foo');
 
 The contrib Cursors are constructed directly:
 
-```
+```js
 // Immutable v3
 var Cursor = require('immutable/contrib/cursor');
 
