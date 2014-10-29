@@ -187,6 +187,7 @@ The included implementation of Cursor has no internal dependencies, illustrating
 
 ## Additional Changes
 
+* `vector.remove(i)` is now equivalent to `vector.splice(i, 1)`, better mirroring the APIs of dense list collections found in other libraries.
 * `XXX.isXXX()` predicates exist on all major Iterable types.
 	* `Iterable.isIterable()`
 	* `Seq.isSeq()`
