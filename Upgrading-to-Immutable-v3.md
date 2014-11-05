@@ -198,3 +198,4 @@ The included implementation of Cursor has no internal dependencies, illustrating
 	* `Set.isSet()`
 * `groupBy()` and `countBy()` return concrete `Map`.
 * Added: `keyOf()` and `lastKeyOf()` on KeyedIterable are similar to `indexOf()` and `lastIndexOf()` on IndexedIterable.
+* `Record` is closer in form to an Object than `Map`, and it's constructors have been made more strict.
