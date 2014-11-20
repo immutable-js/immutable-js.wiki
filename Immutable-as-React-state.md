@@ -17,7 +17,7 @@ var Component = React.createClass({
   },
   
   handleClick: function() {
-    this.replaceState(this.state.update('count', v => v + 1))
+    this.replaceState(this.state.update('count', v => v + 1));
   },
   
   render: function() {
