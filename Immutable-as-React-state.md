@@ -22,7 +22,7 @@ var Component = React.createClass({
   
   render: function() {
     return (
-      <div onClick={this.handleClick} style={{background: '#eee', padding: 20}}>
+      <div onClick={this.handleClick}>
         {this.state.get('count')}
       </div>
     );
