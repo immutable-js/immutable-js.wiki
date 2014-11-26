@@ -20,7 +20,7 @@ A common pitfall when using comparators is accidentally providing a function whi
 A useful utility for converting a boolean function (predicate) which describes if `a` is greater than `b` to a comparator, note the similarity to the defaultComparator:
 
 ```js
-function comparator(pred) {
+function comparatorFromPredicate(pred) {
   return function (a, b) {
     pred(a, b) ? 1 : pred(b, a) ? -1 : 0
   };
