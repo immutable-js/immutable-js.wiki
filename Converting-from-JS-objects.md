@@ -16,7 +16,7 @@ Since Map keys can be complex, not just strings, we can also construct an `Immut
 var map = new Map([["key1", "value1"], ["key2", "value2"]]);
 ```
 
-One caveat with constructing types directly is that the construction is shallow. If you have deeply nested JavaScript Objects and Arrays, we need something more.
+It's important to keep in mind that type constructors convert the provided Object or Array shallowly. If you have deeply nested JavaScript Objects and Arrays, you need something more.
 
 ## Converting nested data
 
