@@ -11,7 +11,7 @@ The default comparator:
 
 ```js
 function defaultComparator(a, b) {
-  return a > b ? 1 : a < b ? -1 : 0;
+  return a > b ? 1 : b > a ? -1 : 0;
 }
 ```
 
