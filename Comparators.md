@@ -15,9 +15,9 @@ function defaultComparator(a, b) {
 }
 ```
 
-A common pitfall when using comparators is accidentally providing a function which returns a boolean rather than a number. `true` and `false` will coerce to `1` and `0` respectively, leaving no way to describe that `valueB` is greater than `valueA`.
+A common pitfall when using comparators is accidentally providing a function which returns a boolean rather than a number. `true` and `false` will coerce to `1` and `0` respectively, failing to distinguish between `valueA` being less than `valueB` or the two being equal.
 
-A useful utility for converting a boolean function (predicate) to a comparator, note the similarity to the defaultComparator:
+A useful utility for converting a boolean function (predicate) which describes if `a` is greater than `b` to a comparator, note the similarity to the defaultComparator:
 
 ```js
 function comparator(pred) {
