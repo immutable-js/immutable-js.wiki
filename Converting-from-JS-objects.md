@@ -38,7 +38,7 @@ Here is an example which will convert any Object, including exotic Objects, to `
 
 ```js
 function fromJSGreedy(js) {
-  return typeof js !== 'object' ? js :
+  return typeof js !== 'object' || js === null ? js :
     Array.isArray(js) ? 
       Immutable.Seq(js).map(fromJSGreedy).toList() :
       Immutable.Seq(js).map(fromJSGreedy).toMap();
@@ -49,7 +49,7 @@ Or here is a version which turns JS objects into `Immutable.OrderedMap`:
 
 ```js
 function fromJSOrdered(js) {
-  return typeof js !== 'object' ? js :
+  return typeof js !== 'object' || js === null ? js :
     Array.isArray(js) ? 
       Immutable.Seq(js).map(fromJSGreedy).toList() :
       Immutable.Seq(js).map(fromJSGreedy).toOrderedMap();
