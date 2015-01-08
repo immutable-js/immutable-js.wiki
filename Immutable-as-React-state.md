@@ -1,7 +1,7 @@
 This is a trivial example of using Immutable structures as React state.
 
 Note that replaceState() must be used instead of setState(), as setState expects
-an object literal and will merge it (`[Object.assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)`) with the previous state.
+an object literal and will merge it ([`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)) with the previous state.
 replaceState() is a simple swap.
 
 Try this out in this [gist](http://requirebin.com/?gist=e3673062232a500f1ecb).
