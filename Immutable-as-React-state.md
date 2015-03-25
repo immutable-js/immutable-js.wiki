@@ -69,3 +69,10 @@ var Component = React.createClass({
 
 React.render(<Component />, document.body);
 ```
+
+Another limitation is using ES6 classes to create components in React v0.13. In ES6 classes, `replaceState` is [not available](https://facebook.github.io/react/blog/2015/03/10/react-v0.13.html#deprecations). Furthermore, `replaceState` is [deprecated](https://github.com/facebook/react/issues/3236) and may be removed from further versions of React. There is [discussion about adding first class support](https://github.com/facebook/react/issues/3303) for Immutable Records and Maps in React component state. In the mean time, to use `setState` with Immutable structures, place the structure within a property of a regular JS object.
+```js
+this.setState({
+  data: Immutable.Map({count: 0})
+});
+```
