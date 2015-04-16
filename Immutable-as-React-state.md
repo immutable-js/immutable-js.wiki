@@ -1,29 +1,50 @@
-This is a trivial example of using Immutable structures as React state.
+This is a contrived example of using Immutable structures as React state.
 
-Note that replaceState() must be used instead of setState(), as setState expects
+This example assumes React v0.13 or higher. v0.13 provides the functional setState API and allows for Iterables to be used as React children. This example also uses some ES6 features (destructuring, and arrow functions).
+
+Note that `state` must be a plain JS object, and not an Immutable collection, because React's setState API expects
 an object literal and will merge it ([`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)) with the previous state.
-replaceState() is a simple swap.
 
-Try this out in this [gist](http://requirebin.com/?gist=e3673062232a500f1ecb).
+Try this out in this [gist](http://requirebin.com/?gist=097dece0bd15aa0ac954).
 
 ```js
 var React = require('react');
-var Immutable = require('immutable');
+var { Map, List } = require('immutable');
 
 var Component = React.createClass({
   
   getInitialState() {
-    return Immutable.Map({count:0});
+    return {
+      data: Map({ count: 0, items: List() })
+    }
   },
   
-  handleClick() {
-    this.replaceState(this.state.update('count', v => v + 1));
+  handleCountClick() {
+    this.setState(prev => ({
+      data: prev.data.update('count', v => v + 1)
+    }));
+  },
+
+  handleAddItemClick() {
+    this.setState(prev => ({
+      data: prev.data.update('items', list => list.push(prev.data.get('count')))
+    }));
   },
   
   render() {
+    var data = this.state.data;
     return (
-      <div onClick={this.handleClick}>
-        {this.state.get('count')}
+      <div>
+        <div onClick={this.handleCountClick}>
+          Count: {data.get('count')}
+        </div>
+        Saved counts:
+        <ul>
+          {data.get('items').map(item => 
+            <li>Saved: {item}</li>
+          )}
+          <li onClick={this.handleAddItemClick}>Save count</li>
+        </ul>
       </div>
     );
   }
@@ -33,46 +54,107 @@ var Component = React.createClass({
 React.render(<Component />, document.body);
 ```
 
-A limitation with this approach is using a mixin which also provides `getInitialState`, then `Object.assign` is used to merge the results of all of the `getInitialState` implementations. Also, `replaceState` could potentially clobber the mixin's state. If a state-providing mixin is being used, then use the more verbose but safer single key state object:
+
+
+## Using individual values from Immutable state.
+
+There is nothing React specific about using Immutable data in React. Just use
+the Immutable.js read API, most often `get()` and `getIn()`.
 
 ```js
-var React = require('react');
-var Immutable = require('immutable');
-
-var AMixin = {
-  getInitialState() {
-    return { a: "foo" };
-  }
-};
-
-var Component = React.createClass({
-
-  mixins: [AMixin],
-  
-  getInitialState() {
-    return { data: Immutable.Map({count:0}) };
-  },
-  
-  handleClick() {
-    this.setState({ data: this.state.data.update('count', v => v + 1) });
-  },
-  
   render() {
+    var data = this.state.data;
     return (
-      <div onClick={this.handleClick}>
-        {this.state.data.get('count')}
-      </div>
-    );
-  }
-  
-});
-
-React.render(<Component />, document.body);
+      <div>
+        <div onClick={this.handleCountClick}>
+          Count: {data.get('count')}
+        </div>
 ```
 
-Another limitation is using ES6 classes to create components in React v0.13. In ES6 classes, `replaceState` is [not available](https://facebook.github.io/react/blog/2015/03/10/react-v0.13.html#deprecations). Furthermore, `replaceState` is [deprecated](https://github.com/facebook/react/issues/3236) and may be removed from further versions of React. There is [discussion about adding first class support](https://github.com/facebook/react/issues/3303) for Immutable Records and Maps in React component state. In the mean time, to use `setState` with Immutable structures, place the structure within a property of a regular JS object.
+
+
+## Using collections of values from Immutable.js
+
+Whether they come from state or props, Immutable collections are often used to 
+produce a React element's children elements. The best way to do this is by
+taking advantage of the higher-order functions in Immutable.js such as 
+`filter()`, `reduce()`, and `map()`, amongst others.
+
 ```js
-this.setState({
-  data: Immutable.Map({count: 0})
+<ul>
+  {data.get('items').map(item => 
+    <li>Saved: {item}</li>
+  )}
+  <li onClick={this.handleAddItemClick}>Save count</li>
+</ul>
+```
+
+Here we get the `'items'` key from our Immutable data which will be an Immutable 
+List, and then use `map()` to build a new List of React elements, one for each 
+item in the original list.
+
+> Note: If you're using React v0.12, you must add `.toArray()` after the call to
+> `.map()` to convert the Immutable collection to a JavaScript Array. The 
+> ability to use any Iterable as React children was added in React v0.13.
+
+
+
+## Updating individual values in Immutable state.
+
+Use React's `setState` API to update state, but provide a function which returns
+a state update object.
+
+```js
+handleCountClick() {
+  this.setState(prev => ({
+    data: prev.data.update('count', v => v + 1)
+  }));
+},
+```
+
+Let's unpack this a bit. Here's that `setState` call using function expressions.
+
+```js
+this.setState(function (prev) {
+  return {
+    data: prev.data.update('count', function (v) { 
+      return v + 1; 
+    })
+  };
+});
+```
+
+React's `setState` accepts a function, which takes the previous state as an 
+argument and returns an object of state keys to update. Immutable.js's `update`
+function takes a key (`'count'` in this case), and an updating function which
+takes the previous value at that key and returns it's new value.
+
+This will result in incrementing the `count` key of our immutable data, and then
+updating React's state with our new immutable data.
+
+
+
+## Updating collections of values in Immutable state.
+
+Similar to updating individual values, however we use the Immutable.js List API 
+methods, like `push()` or `unshift()`.
+
+```js
+handleAddItemClick() {
+  this.setState(prev => ({
+    data: prev.data.update('items', list => list.push(prev.data.get('count')))
+  }));
+},
+```
+
+Again, here's what that `setState` call looks like using function expressions.
+
+```js
+this.setState(function (prev) {
+  return {
+    data: prev.data.update('items', function (list) {
+      return list.push(prev.data.get('count'));
+    })
+  };
 });
 ```
