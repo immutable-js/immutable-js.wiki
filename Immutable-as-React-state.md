@@ -5,37 +5,39 @@ This example assumes React v0.13 or higher. v0.13 provides the functional setSta
 Note that `state` must be a plain JS object, and not an Immutable collection, because React's setState API expects
 an object literal and will merge it ([`Object.assign`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)) with the previous state.
 
-Try this out in this [gist](http://requirebin.com/?gist=097dece0bd15aa0ac954).
+Try this out in this [jsbin](http://jsbin.com/rapadavidu/edit?js,output). Note, this is using JavaScript ES6 syntax (compiled by Babel).
 
 ```js
 var React = require('react');
 var { Map, List } = require('immutable');
 
 var Component = React.createClass({
-  
+
   getInitialState() {
     return {
       data: Map({ count: 0, items: List() })
     }
   },
-  
+
   handleCountClick() {
-    this.setState(prev => ({
-      data: prev.data.update('count', v => v + 1)
+    this.setState(({data}) => ({
+      data: data.update('count', v => v + 1)
     }));
   },
 
   handleAddItemClick() {
-    this.setState(prev => ({
-      data: prev.data.update('items', list => list.push(prev.data.get('count')))
+    this.setState(({data}) => ({
+      data: data.update('items', list => list.push(data.get('count')))
     }));
   },
-  
+
   render() {
     var data = this.state.data;
     return (
       <div>
-        <div onClick={this.handleCountClick}>
+        <button onClick={this.handleCountClick}>Add to count</button>
+        <button onClick={this.handleAddItemClick}>Save count</button>
+        <div>
           Count: {data.get('count')}
         </div>
         Saved counts:
@@ -43,12 +45,11 @@ var Component = React.createClass({
           {data.get('items').map(item => 
             <li>Saved: {item}</li>
           )}
-          <li onClick={this.handleAddItemClick}>Save count</li>
         </ul>
       </div>
     );
   }
-  
+
 });
 
 React.render(<Component />, document.body);
@@ -101,36 +102,38 @@ item in the original list.
 
 ## Updating individual values in Immutable state.
 
-Use React's `setState` API to update state, but provide a function which returns
-a state update object.
+Use React's `setState` API to update state, but provide a function which returns a state update object. For illustrative purposes, let's unpack a piece of this code that's both important to the example and takes advantage of ES6 syntax:
 
 ```js
 handleCountClick() {
-  this.setState(prev => ({
-    data: prev.data.update('count', v => v + 1)
+  this.setState(({data}) => ({
+    data: data.update('count', v => v + 1)
   }));
-},
+}
 ```
 
-Let's unpack this a bit. Here's that `setState` call using function expressions.
-
-```js
-this.setState(function (prev) {
-  return {
-    data: prev.data.update('count', function (v) { 
-      return v + 1; 
-    })
-  };
-});
-```
-
-React's `setState` accepts a function, which takes the previous state as an 
+React's `setState` accepts a function, a new feature added in React v0.13 which takes the previous state as an 
 argument and returns an object of state keys to update. Immutable.js's `update`
 function takes a key (`'count'` in this case), and an updating function which
 takes the previous value at that key and returns it's new value.
 
 This will result in incrementing the `count` key of our immutable data, and then
 updating React's state with our new immutable data.
+
+This is using ES6 arrow functions, and destructuring assignment, it's equivalent to the ES5 code:
+
+```js
+handleCountClick() {
+  this.setState(function (prevState) {
+    var data = prevState.data;
+	return {
+      data: data.update('count', function (v) { 
+        return v + 1; 
+      })
+    };
+  });
+}
+```
 
 
 
@@ -141,8 +144,8 @@ methods, like `push()` or `unshift()`.
 
 ```js
 handleAddItemClick() {
-  this.setState(prev => ({
-    data: prev.data.update('items', list => list.push(prev.data.get('count')))
+  this.setState({data} => ({
+    data: data.update('items', list => list.push(data.get('count')))
   }));
 },
 ```
@@ -151,10 +154,38 @@ Again, here's what that `setState` call looks like using function expressions.
 
 ```js
 this.setState(function (prev) {
+  var data = prev.data;
   return {
     data: prev.data.update('items', function (list) {
       return list.push(prev.data.get('count'));
     })
   };
 });
+```
+
+
+## Helper function for setState pattern
+
+If this pattern is prevalent in your code, it may be helpful to define a helper function:
+
+```js
+setImmState(fn) {
+  return this.setState({data} => ({
+    data: fn(data)
+  });
+}
+```
+
+Now you can write this same example as:
+
+```js
+  handleCountClick() {
+    this.setImmState(d => d.update('count', v => v + 1));
+  },
+
+  handleAddItemClick() {
+    this.setImmState(d => 
+      d.update('items', list => list.push(d.get('count')))
+    );
+  }
 ```
