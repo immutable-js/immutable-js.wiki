@@ -172,7 +172,7 @@ If this pattern is prevalent in your code, it may be helpful to define a helper 
 setImmState(fn) {
   return this.setState({data} => ({
     data: fn(data)
-  });
+  }));
 }
 ```
 
