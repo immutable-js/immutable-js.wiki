@@ -1,1 +1,1 @@
-[JS6 React State](https://github.com/dschalk/Component2.git)
+[JS6 React State (Click)](https://github.com/dschalk/Component2.git)
