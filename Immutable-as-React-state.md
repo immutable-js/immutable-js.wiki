@@ -144,7 +144,7 @@ methods, like `push()` or `unshift()`.
 
 ```js
 handleAddItemClick() {
-  this.setState({data} => ({
+  this.setState(({data}) => ({
     data: data.update('items', list => list.push(data.get('count')))
   }));
 },
@@ -170,7 +170,7 @@ If this pattern is prevalent in your code, it may be helpful to define a helper 
 
 ```js
 setImmState(fn) {
-  return this.setState({data} => ({
+  return this.setState(({data}) => ({
     data: fn(data)
   }));
 }
