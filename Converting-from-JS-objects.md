@@ -51,7 +51,7 @@ Or here is a version which turns JS objects into `Immutable.OrderedMap`:
 function fromJSOrdered(js) {
   return typeof js !== 'object' || js === null ? js :
     Array.isArray(js) ? 
-      Immutable.Seq(js).map(fromJSGreedy).toList() :
-      Immutable.Seq(js).map(fromJSGreedy).toOrderedMap();
+      Immutable.Seq(js).map(fromJSOrdered).toList() :
+      Immutable.Seq(js).map(fromJSOrdered).toOrderedMap();
 }
 ```
