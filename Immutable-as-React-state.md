@@ -156,8 +156,8 @@ Again, here's what that `setState` call looks like using function expressions.
 this.setState(function (prev) {
   var data = prev.data;
   return {
-    data: prev.data.update('items', function (list) {
-      return list.push(prev.data.get('count'));
+    data: data.update('items', function (list) {
+      return list.push(data.get('count'));
     })
   };
 });
