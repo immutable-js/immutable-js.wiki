@@ -25,7 +25,7 @@ If you are converting deeply nested JavaScript Objects and Arrays, you need some
 The convenience function `Immutable.fromJS()` will convert nested Objects and Arrays to `Immutable.Map` and `Immutable.List`, respectively.
 
 ```js
-var imm = Immutable.fromJS({ list: [ { k: v }, { k: { x: 3, y: 5 } ] });
+var imm = Immutable.fromJS({ list: [ { k: "v" }, { k: { x: 3, y: 5 } } ] } );
 ```
 
 `Immutable.fromJS()` is conservative in it's conversion. It only converts plain Objects (no custom prototype) to `Immutable.Map` and true Arrays to `Immutable.List`. This ensures that exotic objects (Date objects, DOM nodes, user-defined types) don't get converted to `Immutable.Map` unintentionally.
