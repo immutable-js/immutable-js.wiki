@@ -39,6 +39,18 @@ function keyIn(/*...keys*/) {
 }
 ```
 
+If you're using ES6, using `arguments` in this way won't work.
+Instead, use the spread operator : 
+
+```js
+function keyIn(...keys) {
+  var keySet = Immutable.Set(keys); 
+  return function (v, k) {
+    return keySet.has(k);
+  }
+}
+```
+
 Then `pick` and `omit` looks like: 
 
 ```js
