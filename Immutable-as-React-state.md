@@ -112,13 +112,23 @@ handleCountClick() {
 }
 ```
 
+This will result in incrementing the `count` key of our immutable data, and then
+updating React's state with our new immutable data.
+
 React's `setState` accepts a function, a new feature added in React v0.13 which takes the previous state as an 
 argument and returns an object of state keys to update. Immutable.js's `update`
 function takes a key (`'count'` in this case), and an updating function which
-takes the previous value at that key and returns it's new value.
+takes the previous value at that key and returns its new value. The `update` method is a nice shortcut for using `get` and `set` together. Here's that same example using `get` and `set`:
 
-This will result in incrementing the `count` key of our immutable data, and then
-updating React's state with our new immutable data.
+```js
+handleCountClick() {
+  this.setState(({data}) => ({
+    data: data.set('count', data.get('count') + 1)
+  }));
+}
+```
+
+Note that `Immutable.js` has [a rich API](facebook.github.io/immutable-js/docs/) and `update` and `set` are a couple of many methods you may use regularly.
 
 This is using ES6 arrow functions, and destructuring assignment, it's equivalent to the ES5 code:
 
@@ -135,6 +145,19 @@ handleCountClick() {
 }
 ```
 
+## Updating multiple values in Immutable state.
+
+Need to update multiple values? Since the `.update()` and `.set()` methods return new values, they're naturally chainable:
+
+```js
+handleCountClick() {
+  this.setState(({data}) => ({
+    data: data
+      .update('count', v => v + 1)
+      .set('otherProp', 'newValue')
+  }));
+}
+```
 
 
 ## Updating collections of values in Immutable state.
