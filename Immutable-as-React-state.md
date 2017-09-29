@@ -128,7 +128,7 @@ handleCountClick() {
 }
 ```
 
-Note that `Immutable.js` has [a rich API](facebook.github.io/immutable-js/docs/) and `update` and `set` are a couple of many methods you may use regularly.
+Note that `Immutable.js` has [a rich API](https://facebook.github.io/immutable-js/docs/) and `update` and `set` are a couple of many methods you may use regularly.
 
 This is using ES6 arrow functions, and destructuring assignment, it's equivalent to the ES5 code:
 
